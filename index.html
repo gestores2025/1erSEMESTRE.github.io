@@ -1,0 +1,1794 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Semestre I/2026</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: #eef2f7;
+            padding: 20px;
+            line-height: 1.5;
+            color: #263238;
+        }
+
+        /* =====================================================
+           LOGIN
+        ===================================================== */
+
+        .login-container {
+            max-width: 460px;
+            margin: 100px auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.15);
+            border: 1px solid #dbe3ec;
+        }
+
+        .login-container h2 {
+            text-align: center;
+            margin-bottom: 28px;
+            color: #1e3a5f;
+            font-size: 1.4rem;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-container input {
+            width: 100%;
+            padding: 13px 55px 13px 15px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 16px;
+            background: #f8fafc;
+        }
+
+        .password-container input:focus {
+            outline: none;
+            border-color: #1976d2;
+            background: #ffffff;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+        }
+
+        .btn-mostrar-password {
+            position: absolute;
+            right: 5px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 21px;
+            color: #455a64;
+            border-radius: 7px;
+        }
+
+        .btn-mostrar-password:hover {
+            background: #e3f2fd;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s, transform .1s;
+        }
+
+        .btn:hover {
+            background: #125ca8;
+        }
+
+        .btn:active {
+            transform: scale(.99);
+        }
+
+        .error-msg {
+            margin-top: 15px;
+            color: #b71c1c;
+            text-align: center;
+            display: none;
+            font-weight: 600;
+            padding: 10px;
+            background: #ffebee;
+            border: 1px solid #ffcdd2;
+            border-radius: 6px;
+        }
+
+        /* =====================================================
+           CONTENIDO
+        ===================================================== */
+
+        .main-content {
+            width: 100%;
+            max-width: 1050px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .10);
+            border: 1px solid #dce4ec;
+            display: none;
+        }
+
+        .encabezado-principal {
+            text-align: center;
+            margin-bottom: 35px;
+            color: #173b63;
+            border-bottom: 3px solid #1976d2;
+            padding-bottom: 15px;
+            font-size: 1.6rem;
+            letter-spacing: .5px;
+        }
+
+        .seccion {
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            margin: 25px 0 15px;
+            color: #173b63;
+            font-size: 1.15rem;
+            padding: 9px 12px;
+            border-left: 5px solid #1976d2;
+            background: #eaf3fb;
+            border-radius: 0 6px 6px 0;
+        }
+
+        /* =====================================================
+           TABLAS
+        ===================================================== */
+
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 20px;
+            background: #fff;
+            border-radius: 9px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, .08);
+            table-layout: fixed;
+            border: 1px solid #b8c7d6;
+        }
+
+        table th,
+        table td {
+            border-right: 1px solid #cbd5df;
+            border-bottom: 1px solid #cbd5df;
+            padding: 14px 10px;
+            text-align: center;
+            vertical-align: middle;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        table th:last-child,
+        table td:last-child {
+            border-right: none;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table th {
+            background: #1976d2;
+            color: #ffffff;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border-color: #1261b0;
+        }
+
+        table td {
+            font-size: 0.92rem;
+            color: #263238;
+            background: #ffffff;
+        }
+
+        /* Filas alternadas claramente diferenciadas */
+        table tbody tr:nth-child(odd) td {
+            background: #ffffff;
+        }
+
+        table tbody tr:nth-child(even) td {
+            background: #eef5fb;
+        }
+
+        table tbody tr:hover td {
+            background: #dceeff;
+        }
+
+        /* Resalta la fila del documento que se está consultando */
+        table tbody tr.fila-seleccionada td {
+            background: #fff0bf !important;
+            border-top: 2px solid #e0a000;
+            border-bottom: 2px solid #e0a000;
+        }
+
+        table tbody tr.fila-seleccionada td:first-child {
+            border-left: 4px solid #e0a000;
+        }
+
+        .celda-centro {
+            text-align: center;
+        }
+
+        .celda-monto {
+            text-align: center;
+            font-weight: 800;
+            color: #173b63;
+        }
+
+        /* =====================================================
+           FILA TOTAL
+        ===================================================== */
+
+        .fila-total td {
+            background: #d9eaf8 !important;
+            color: #173b63;
+            font-weight: 800;
+            border-top: 2px solid #1976d2 !important;
+        }
+
+        .fila-total td:first-child {
+            border-left: 3px solid #1976d2;
+        }
+
+        .fila-total td:last-child {
+            border-right: 3px solid #1976d2;
+        }
+
+        .fila-total td {
+            font-size: 1rem;
+            text-align: center;
+        }
+
+        /* =====================================================
+           6 COLUMNAS
+           LOS ANCHOS SE MANTIENEN
+        ===================================================== */
+
+        .tabla-seis th:nth-child(1),
+        .tabla-seis td:nth-child(1) {
+            width: 9%;
+        }
+
+        .tabla-seis th:nth-child(2),
+        .tabla-seis td:nth-child(2) {
+            width: 30%;
+        }
+
+        .tabla-seis th:nth-child(3),
+        .tabla-seis td:nth-child(3) {
+            width: 19%;
+        }
+
+        .tabla-seis th:nth-child(4),
+        .tabla-seis td:nth-child(4) {
+            width: 17%;
+        }
+
+        .tabla-seis th:nth-child(5),
+        .tabla-seis td:nth-child(5) {
+            width: 13%;
+        }
+
+        .tabla-seis th:nth-child(6),
+        .tabla-seis td:nth-child(6) {
+            width: 12%;
+        }
+
+        /* =====================================================
+           4 COLUMNAS
+           LOS ANCHOS SE MANTIENEN
+        ===================================================== */
+
+        .tabla-cuatro th:nth-child(1),
+        .tabla-cuatro td:nth-child(1) {
+            width: 15%;
+        }
+
+        .tabla-cuatro th:nth-child(2),
+        .tabla-cuatro td:nth-child(2) {
+            width: 55%;
+        }
+
+        .tabla-cuatro th:nth-child(3),
+        .tabla-cuatro td:nth-child(3) {
+            width: 18%;
+        }
+
+        .tabla-cuatro th:nth-child(4),
+        .tabla-cuatro td:nth-child(4) {
+            width: 12%;
+        }
+
+        /* =====================================================
+           BOTÓN VER
+        ===================================================== */
+
+        .link-ver {
+            display: inline-block;
+            padding: 7px 14px;
+            background: #1976d2;
+            color: #ffffff;
+            border: 1px solid #125ca8;
+            border-radius: 20px;
+            font-size: .88rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            box-shadow: 0 2px 4px rgba(25,118,210,.2);
+            transition: all .2s;
+        }
+
+        .link-ver:hover {
+            background: #125ca8;
+            transform: translateY(-1px);
+            box-shadow: 0 3px 7px rgba(25,118,210,.3);
+        }
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal-fondo {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(8, 18, 30, .88);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-contenedor {
+            position: relative;
+            width:  min(96vw, 1200px);
+            max-width: 96vw;
+            max-height: 96vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Área de visualización: permite desplazar la imagen cuando está ampliada */
+        .modal-visor {
+            width: 100%;
+            height: 78vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            touch-action: none;
+            cursor: grab;
+            background: rgba(0, 0, 0, .15);
+            border-radius: 8px;
+        }
+
+        .modal-visor:active {
+            cursor: grabbing;
+        }
+
+        .modal-imagen {
+            display: block;
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0,0,0,.5);
+            transform-origin: center center;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
+        }
+
+        .modal-controles {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .modal-controles button {
+            min-width: 42px;
+            min-height: 40px;
+            padding: 6px 12px;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 8px;
+            background: #1976d2;
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .modal-controles button:hover {
+            background: #125ca8;
+        }
+
+        .modal-ayuda {
+            color: #fff;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .modal-cerrar {
+            position: absolute;
+            top: -40px;
+            right: 0;
+            color: white;
+            font-size: 34px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .modal-titulo {
+            color: white;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 15px;
+        }
+
+        /* =====================================================
+           RESUMEN
+        ===================================================== */
+
+        .resumen-tabla {
+            max-width: 500px;
+            margin-left: auto;
+        }
+
+        .resumen-tabla td {
+            padding: 12px 18px;
+        }
+
+        .nota-formula {
+            margin-top: 15px;
+            font-size: .9rem;
+            color: #607d8b;
+            font-style: italic;
+            text-align: right;
+        }
+
+        /* =====================================================
+           TABLET
+           NO SE MODIFICAN LOS ANCHOS
+        ===================================================== */
+
+        @media (max-width: 768px) {
+
+            body {
+                padding: 8px;
+            }
+
+            .main-content {
+                padding: 20px 10px;
+            }
+
+            .encabezado-principal {
+                font-size: 1.5rem;
+            }
+
+            h3 {
+                font-size: 1.2rem;
+            }
+
+            table th,
+            table td {
+                padding: 9px 5px;
+                font-size: 18px;
+                line-height: 1.2;
+            }
+
+            table th {
+                font-size: 17px;
+            }
+
+            .link-ver {
+                padding: 6px 10px;
+                font-size: 16px;
+            }
+
+            .fila-total td {
+                font-size: 18px;
+            }
+
+            .resumen-tabla {
+                max-width: 100%;
+                margin: 0;
+            }
+
+            .resumen-tabla td {
+                padding: 10px;
+                font-size: 18px;
+            }
+
+            .nota-formula {
+                font-size: 16px;
+            }
+        }
+
+        /* =====================================================
+           CELULAR
+           
+           SOLO AQUÍ SE REDUCE EL TEXTO.
+           LOS ANCHOS DE LAS COLUMNAS NO CAMBIAN.
+        ===================================================== */
+
+        @media (max-width: 480px) {
+
+            body {
+                padding: 2px;
+            }
+
+            .main-content {
+                padding: 12px 2px;
+                border-radius: 5px;
+            }
+
+            .encabezado-principal {
+                font-size: 1.4rem;
+                padding-bottom: 8px;
+                margin-bottom: 15px;
+            }
+
+            h3 {
+                font-size: 1.15rem;
+                margin: 15px 0 10px;
+                padding: 6px;
+            }
+
+            table {
+                width: 100%;
+                table-layout: fixed;
+            }
+
+            table th,
+            table td {
+                padding: 5px 1px;
+                font-size: 12.6px;
+                line-height: 1.05;
+                overflow-wrap: anywhere;
+                word-break: break-word;
+            }
+
+            table th {
+                font-size: 11.2px;
+                line-height: 1;
+            }
+
+            /* Botón VER ligeramente aumentado */
+            .link-ver {
+                padding: 4px 6px;
+                font-size: 12px;
+                border-radius: 10px;
+                min-width: 32px;
+            }
+
+            .fila-total td {
+                font-size: 12.6px;
+                padding: 5px 1px;
+            }
+
+            /* LOGIN */
+            .login-container {
+                width: calc(100% - 15px);
+                margin: 40px auto;
+                padding: 25px 18px;
+            }
+
+            .login-container h2 {
+                font-size: 1.3rem;
+            }
+
+            .form-group label {
+                font-size: 16px;
+            }
+
+            .password-container input {
+                font-size: 16px;
+                padding: 11px 50px 11px 12px;
+            }
+
+            .btn-mostrar-password {
+                width: 45px;
+                height: 45px;
+            }
+
+            .btn {
+                font-size: 16px;
+            }
+
+            /* MODAL */
+            .modal-contenedor {
+                width: 98vw;
+                max-width: 98vw;
+            }
+
+            .modal-visor {
+                height: 72vh;
+            }
+
+            .modal-controles {
+                gap: 7px;
+            }
+
+            .modal-controles button {
+                min-width: 44px;
+                min-height: 44px;
+                font-size: 22px;
+            }
+
+            .modal-titulo {
+                font-size: 16px;
+            }
+
+            /* RESUMEN */
+            .resumen-tabla td {
+                font-size: 12.6px;
+                padding: 8px 4px;
+            }
+
+            .nota-formula {
+                font-size: 11.2px;
+            }
+        }
+
+        /* =====================================================
+           CELULARES MUY PEQUEÑOS
+        ===================================================== */
+
+        @media (max-width: 360px) {
+
+            .main-content {
+                padding-left: 1px;
+                padding-right: 1px;
+            }
+
+            table th,
+            table td {
+                padding: 4px 1px;
+                font-size: 11.2px;
+            }
+
+            table th {
+                font-size: 9.8px;
+            }
+
+            .link-ver {
+                padding: 3px 5px;
+                font-size: 10.5px;
+                min-width: 30px;
+            }
+
+            .fila-total td {
+                font-size: 11.2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =====================================================
+         LOGIN
+    ===================================================== -->
+
+    <div class="login-container" id="pantallaLogin">
+
+        <h2>🔐 Acceso - Control de Ingresos y Gastos</h2>
+
+        <div class="form-group">
+
+            <label for="contrasena">
+                Ingrese la contraseña:
+            </label>
+
+            <div class="password-container">
+
+                <input
+                    type="password"
+                    id="contrasena"
+                    placeholder="Escriba su contraseña aquí..."
+                    autocomplete="off"
+                >
+
+                <button
+                    type="button"
+                    class="btn-mostrar-password"
+                    id="btnMostrarPassword"
+                    onclick="mostrarPassword()"
+                    aria-label="Mostrar contraseña"
+                    title="Mostrar contraseña"
+                >
+                    👁️
+                </button>
+
+            </div>
+        </div>
+
+        <button class="btn" onclick="verificarAcceso()">
+            Ingresar al Sistema
+        </button>
+
+        <div class="error-msg" id="mensajeError">
+            Contraseña incorrecta. Intente nuevamente.
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         CONTENIDO PRINCIPAL
+    ===================================================== -->
+
+    <div class="main-content" id="contenidoPrincipal">
+
+        <h1 class="encabezado-principal">
+            COMISIÓN ECONÓMICA SEMESTRE I/2026
+        </h1>
+
+
+
+
+
+<div class="titulosa">
+  <p>Saldos de semestres anteriores</p>
+
+</div>
+
+<style>
+.titulosa {
+  background: #B9F6CA;
+  padding: 10px;
+  border-left: 5px solid #008F5A;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.titulosa p {
+  color: #005B3C;
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+
+
+
+        <!-- =================================================
+             INGRESOS ANTERIORES
+        ================================================= -->
+
+        <div class="seccion">
+
+            <table class="tabla-seis">
+
+                <thead>
+                    <tr>
+                        <th>COD</th>
+                        <th>DETALLE</th>
+                        <th>ENCARGADO</th>
+                        <th>FECHA</th>
+                        <th>MONTO</th>
+                        <th>ENLACE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>IN-01</td>
+                        <td>SALDO SEMESTRE I/2025</td>
+                        <td>Profa. Lourdes Taquichiri</td>
+                        <td>20/02/2026</td>
+                        <td>1853</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('IN-01', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>IN-02</td>
+                        <td>SALDO SEMESTRE II/2025</td>
+                        <td>Profa. Ylda Hilario</td>
+                        <td>20/02/2026</td>
+                        <td>808</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('IN-02', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>IN-03</td>
+                        <td>"SALDO PROMO" 2025</td>
+                        <td>Prof Maximo Caceres</td>
+                        <td>11/06/2026</td>
+                        <td>1000</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('IN-03', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr class="fila-total">
+                        <td colspan="4">
+                            Total SALDO SEMESTRES ANTERIORES Y OTROS:
+                        </td>
+                        <td class="celda-monto">
+                            3661
+                        </td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =================================================
+             INVERSIÓN
+        ================================================= -->
+
+        <div class="seccion">
+
+            <h3>Inversión</h3>
+
+            <table class="tabla-cuatro">
+
+                <thead>
+                    <tr>
+                        <th>COD</th>
+                        <th>DETALLE</th>
+                        <th>MONTO (Bs)</th>
+                        <th>ENLACE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>G-01</td>
+                        <td>COMPRA LAPTOP DELL i7</td>
+                        <td>3600</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('G-01', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>G-02</td>
+                        <td>COMPRA ESTUCHE LAPTOP</td>
+                        <td>50</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('G-02', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>G-03</td>
+                        <td>COMPRA PADMOUSE</td>
+                        <td>10</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('G-03', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr class="fila-total">
+                        <td colspan="2">TOTAL</td>
+                        <td>3660</td>
+                        <td></td>
+                    </tr>
+
+                    <tr class="fila-total">
+                        <td colspan="2">Saldo (Bs):</td>
+                        <td class="celda-monto">1</td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+
+
+<div class="titulosa">
+  <p>Ingresos SEM 1/2026 "APORTES DE INSCRIPCIÓN" 259 participantes</p>
+
+</div>
+
+<style>
+.titulosa {
+  background: #B9F6CA;
+  padding: 10px;
+  border-left: 5px solid #008F5A;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.titulosa p {
+  color: #005B3C;
+  margin: 0;
+  font-size: 20px;
+  font-weight: bold;
+}
+</style>
+
+
+        <!-- =================================================
+             INGRESOS SEMESTRE
+        ================================================= -->
+
+        <div class="seccion">
+
+            <table class="tabla-seis">
+
+                <thead>
+                    <tr>
+                        <th>COD</th>
+                        <th>DETALLE</th>
+                        <th>ENCARGADO</th>
+                        <th>FECHA</th>
+                        <th>MONTO</th>
+                        <th>ENLACE</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>IN-04</td>
+                        <td>APORTE INSCRIPCION SEMESTRE I /2026</td>
+                        <td>Comisión Económica</td>
+                        <td>Hasta final de inscripciones</td>
+                        <td>10320</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('IN-04', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td>IN-05</td>
+                        <td>INSCRIPCION DE 1 PARTICIPANTE REZAGADO</td>
+                        <td>Prof. Maximo Caceres</td>
+                        <td>05-may</td>
+                        <td>40</td>
+                        <td>
+                            <span class="link-ver" onclick="abrirModal('IN-05', this)">
+                                ver
+                            </span>
+                        </td>
+                    </tr>
+
+                    <tr class="fila-total">
+                        <td colspan="4">
+                            TOTAL Ingresos SEM 1/2026:
+                        </td>
+                        <td class="celda-monto">
+                            10360
+                        </td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =================================================
+             GASTOS
+        ================================================= -->
+
+        <div class="seccion">
+
+            <h3>GASTOS SEMESTRE I/2026</h3>
+
+            <table class="tabla-seis">
+
+                <thead>
+
+                    <tr>
+                        <th>COD</th>
+                        <th>DETALLE DE GASTOS</th>
+                        <th>FECHA</th>
+                        <th>MONTO</th>
+                        <th>ENCARGADO</th>
+                        <th>ENLACE</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>G-04</td>
+                        <td>COMPRA 2 FOCOS PARA HUMANISTICA</td>
+                        <td>19-mar</td>
+                        <td>80</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-04', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-05</td>
+                        <td>COMPRA DE 2 TALONARIOS RIFA</td>
+                        <td>19-mar</td>
+                        <td>6</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-05', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-06</td>
+                        <td>ARREGLO FLORAL VELORIO COLEGA: PAULINA</td>
+                        <td>23-mar</td>
+                        <td>70</td>
+                        <td>Sra. Reyna</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-06', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-07</td>
+                        <td>PASAJES A COMITIVA VELORIO COLEGA: PAULINA</td>
+                        <td>23-mar</td>
+                        <td>20</td>
+                        <td>Director Cesar Calle</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-07', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-08</td>
+                        <td>CANCELACION PORTERIA (MES DE FEBRERO)</td>
+                        <td>24-mar</td>
+                        <td>1000</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-08', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-09</td>
+                        <td>COMPRA 1 DOC GLADIOLOS (Visita Parroco)</td>
+                        <td>27-mar</td>
+                        <td>30</td>
+                        <td>Prof Alcira</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-09', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-10</td>
+                        <td>COMPRA HOJAS CARTA 1 PAQ (Para secretaria)</td>
+                        <td>08-abr</td>
+                        <td>30</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-10', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-11</td>
+                        <td>COMPRA HOJAS OFICIO 1 PAQ (Para secretaria)</td>
+                        <td>08-abr</td>
+                        <td>37</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-11', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-12</td>
+                        <td>Compra tinta Epson 544 NEGRO (Para secretaria)</td>
+                        <td>08-abr</td>
+                        <td>90</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-12', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-13</td>
+                        <td>Compra candado para TECNOLOGIA DE LA INF. DIGITAL</td>
+                        <td>09-abr</td>
+                        <td>10</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-13', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-14</td>
+                        <td>Compra tinta Epson 544 NEGRO (Para Director)</td>
+                        <td>09-abr</td>
+                        <td>90</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-14', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-15</td>
+                        <td>FOTOCOPIAS ENCUESTA DE APERTURA NUEVA CARRERA 140 copias</td>
+                        <td>16-abr</td>
+                        <td>56</td>
+                        <td>Prof. Maria Vasquez</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-15', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-16</td>
+                        <td>CANCELACION PORTERIA (MES DE MARZO)</td>
+                        <td>13-abr</td>
+                        <td>1000</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-16', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-17</td>
+                        <td>ENTREGA 2580 BS AL GOB ESTUDIANTIL POR CONCEPTO DE INSCRIPCION</td>
+                        <td>21-abr</td>
+                        <td>2580</td>
+                        <td>Gob Estudiantil</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-17', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-18</td>
+                        <td>ENTREGA 400 BS PARA TRAMITE APERTURA DE CARRERAS</td>
+                        <td>07-may</td>
+                        <td>400</td>
+                        <td>Director Cesar Calle</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-18', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-19</td>
+                        <td>CANCELACION PORTERIA (MES DE ABRIL)</td>
+                        <td>12-may</td>
+                        <td>1000</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-19', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-20</td>
+                        <td>RECONOCIMIENTO DIA DEL MAESTRO</td>
+                        <td>06-jun</td>
+                        <td>28</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-20', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-21</td>
+                        <td>COMPRA MOUSE RETRAIBLE GENIUS PARA LA LAPTOP DELL i7</td>
+                        <td>17-jun</td>
+                        <td>70</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-21', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-22</td>
+                        <td>COMPRA ARTÍCULOS DE LIMPIEZA</td>
+                        <td>23-jun</td>
+                        <td>90</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-22', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-23</td>
+                        <td>FOTOCOPIAS PUBLICIDAD SEM 2/2026 (VOLANTES)</td>
+                        <td>15-jul</td>
+                        <td>90</td>
+                        <td>Prof. Maria Vasquez</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-23', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-24</td>
+                        <td>PUBLICIDAD RADIO MEGA 6 LECTURAS EN 2 SEMANAS</td>
+                        <td>21-jul</td>
+                        <td>120</td>
+                        <td>Prof. Eliana Barreta</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-24', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-25</td>
+                        <td>COMPRA TALONARIOS PARA INSCRIPCION SEM 2/2026</td>
+                        <td>13-jul</td>
+                        <td>85</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-25', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-26</td>
+                        <td>COMPRA ENGRAPADORA PARA SECRETARIA</td>
+                        <td>24-jul</td>
+                        <td>40</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-26', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-27</td>
+                        <td>COMPRA PERFORADORA PARA SECRETARIA</td>
+                        <td>24-jul</td>
+                        <td>40</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-27', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-28</td>
+                        <td>PASAJE RECOJO INSUMOS DE LIMPIEZA</td>
+                        <td>30-jul</td>
+                        <td>30</td>
+                        <td>Doña Reyna</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-28', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-29</td>
+                        <td>DIR. CESAR CALLE (SELLO)</td>
+                        <td>04-ago</td>
+                        <td>35</td>
+                        <td>Director Cesar Calle</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-29', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-30</td>
+                        <td>COMPRA 2 UNID FOCO (PROF EVELINA)</td>
+                        <td>12-ago</td>
+                        <td>90</td>
+                        <td>Director Cesar Calle</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-30', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-31</td>
+                        <td>COMPRA K'OA AGOSTO 2026 MAS 2 BOTELLAS GRANDES DE VINO Y SINGANI</td>
+                        <td>14-ago</td>
+                        <td>140</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-31', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-32</td>
+                        <td>COMPRA 2 UNID FOCO (ARTESANIA-TECNOLOGIA BAS)</td>
+                        <td>20-ago</td>
+                        <td>90</td>
+                        <td>Comisión Económica</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-32', this)">ver</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>G-33</td>
+                        <td>CARPETAS SOLICITUD ITEM PORTERIA</td>
+                        <td>25-ago</td>
+                        <td>22</td>
+                        <td>Director Cesar Calle</td>
+                        <td><span class="link-ver" onclick="abrirModal('G-33', this)">ver</span></td>
+                    </tr>
+
+                    <tr class="fila-total">
+                        <td colspan="3">
+                            TOTAL GASTOS SEM 1/2026:
+                        </td>
+                        <td class="celda-monto">
+                            7469
+                        </td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <!-- =================================================
+             RESUMEN
+        ================================================= -->
+
+        <div class="seccion">
+
+            <h3>RESUMEN</h3>
+
+            <table class="resumen-tabla">
+
+                <tbody>
+
+                    <tr>
+                        <td>
+                            <strong>TOTAL Ingresos SEM 1/2026:</strong>
+                        </td>
+                        <td class="celda-monto">10360</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <strong>Saldo Semestres anteriores:</strong>
+                        </td>
+                        <td class="celda-monto">1</td>
+                    </tr>
+
+                    <tr>
+                        <td>
+                            <strong>Gastos:</strong>
+                        </td>
+                        <td class="celda-monto">7469</td>
+                    </tr>
+
+                    <tr class="fila-total">
+                        <td>
+                            <strong>Saldo:</strong>
+                        </td>
+                        <td class="celda-monto">2892</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+            <p class="nota-formula">
+                (SALDO = Ingresos SEM 1/2026 + Saldos semestres anteriores - Gastos)
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         MODAL
+    ===================================================== -->
+
+    <div
+        class="modal-fondo"
+        id="ventanaModal"
+        onclick="cerrarModal(event)"
+    >
+
+        <div
+            class="modal-contenedor"
+            onclick="event.stopPropagation()"
+        >
+
+            <span
+                class="modal-cerrar"
+                onclick="cerrarModal()"
+            >
+                &times;
+            </span>
+
+            <div class="modal-visor" id="modalVisor">
+                <img
+                    src=""
+                    alt="Imagen de respaldo"
+                    id="imagenModal"
+                    class="modal-imagen"
+                    draggable="false"
+                >
+            </div>
+
+            <div class="modal-controles" aria-label="Controles de zoom">
+                <button type="button" onclick="cambiarZoom(-0.25)" aria-label="Alejar" title="Alejar">−</button>
+                <button type="button" onclick="restablecerZoom()" aria-label="Restablecer zoom" title="Tamaño original">↺</button>
+                <button type="button" onclick="cambiarZoom(0.25)" aria-label="Acercar" title="Acercar">+</button>
+            </div>
+            <p class="modal-ayuda">PC: usa la rueda del ratón o los botones. Celular: pellizca con dos dedos para ampliar y arrastra para desplazarte.</p>
+
+            <p
+                class="modal-titulo"
+                id="textoModal"
+            ></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================================
+         JAVASCRIPT
+    ===================================================== -->
+
+    <script>
+
+        /* =====================================================
+           CONTRASEÑAS AUTORIZADAS
+
+           Hay DOS contraseñas válidas.
+           Puedes cambiar estos valores por los que quieras.
+        ===================================================== */
+
+        const CONTRASEÑAS_AUTORIZADAS = [
+            "123",
+            ""
+        ];
+
+
+        /* =====================================================
+           MOSTRAR / OCULTAR CONTRASEÑA
+        ===================================================== */
+
+        function mostrarPassword() {
+
+            const input =
+                document.getElementById("contrasena");
+
+            const boton =
+                document.getElementById("btnMostrarPassword");
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                boton.textContent = "🙈";
+
+                boton.title = "Ocultar contraseña";
+
+                boton.setAttribute(
+                    "aria-label",
+                    "Ocultar contraseña"
+                );
+
+            } else {
+
+                input.type = "password";
+
+                boton.textContent = "👁️";
+
+                boton.title = "Mostrar contraseña";
+
+                boton.setAttribute(
+                    "aria-label",
+                    "Mostrar contraseña"
+                );
+            }
+        }
+
+
+        /* =====================================================
+           VERIFICAR ACCESO
+        ===================================================== */
+
+        function verificarAcceso() {
+
+            const input =
+                document.getElementById("contrasena");
+
+            const pass =
+                input.value.trim();
+
+            const error =
+                document.getElementById("mensajeError");
+
+            if (
+                CONTRASEÑAS_AUTORIZADAS.includes(pass)
+            ) {
+
+                document.getElementById(
+                    "pantallaLogin"
+                ).style.display = "none";
+
+                document.getElementById(
+                    "contenidoPrincipal"
+                ).style.display = "block";
+
+                input.value = "";
+
+                error.style.display = "none";
+
+            } else {
+
+                error.style.display = "block";
+
+                input.value = "";
+
+                input.focus();
+
+                setTimeout(function () {
+
+                    error.style.display = "none";
+
+                }, 3000);
+            }
+        }
+
+
+        /* =====================================================
+           ENTER PARA INGRESAR
+        ===================================================== */
+
+        document
+            .getElementById("contrasena")
+            .addEventListener(
+                "keypress",
+                function (e) {
+
+                    if (e.key === "Enter") {
+
+                        verificarAcceso();
+
+                    }
+
+                }
+            );
+
+
+        /* =====================================================
+           ZOOM DE IMÁGENES (PC Y CELULAR)
+        ===================================================== */
+
+        let nivelZoom = 1;
+        let desplazamientoX = 0;
+        let desplazamientoY = 0;
+        const zoomMinimo = 1;
+        const zoomMaximo = 4;
+        const puntosActivos = new Map();
+        let distanciaInicial = 0;
+        let zoomInicialPellizco = 1;
+        let posicionInicial = null;
+
+        const visor = document.getElementById("modalVisor");
+        const imagen = document.getElementById("imagenModal");
+
+        function aplicarTransformacion() {
+            imagen.style.transform =
+                `translate(${desplazamientoX}px, ${desplazamientoY}px) scale(${nivelZoom})`;
+            visor.style.cursor = nivelZoom > 1 ? "grab" : "default";
+        }
+
+        function cambiarZoom(cantidad) {
+            nivelZoom = Math.min(zoomMaximo, Math.max(zoomMinimo, nivelZoom + cantidad));
+            if (nivelZoom === 1) {
+                desplazamientoX = 0;
+                desplazamientoY = 0;
+            }
+            aplicarTransformacion();
+        }
+
+        function restablecerZoom() {
+            nivelZoom = 1;
+            desplazamientoX = 0;
+            desplazamientoY = 0;
+            aplicarTransformacion();
+        }
+
+        // Zoom con la rueda del ratón en computadora
+        visor.addEventListener("wheel", function(e) {
+            e.preventDefault();
+            cambiarZoom(e.deltaY < 0 ? 0.2 : -0.2);
+        }, { passive: false });
+
+        // Doble clic o doble toque para ampliar/restablecer
+        visor.addEventListener("dblclick", function() {
+            if (nivelZoom === 1) {
+                nivelZoom = 2;
+            } else {
+                restablecerZoom();
+            }
+            aplicarTransformacion();
+        });
+
+        // Gestos táctiles: pellizcar para zoom y arrastrar para mover la imagen
+        visor.addEventListener("pointerdown", function(e) {
+            if (e.pointerType === "mouse" && e.button !== 0) return;
+            visor.setPointerCapture(e.pointerId);
+            puntosActivos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (puntosActivos.size === 1) {
+                posicionInicial = {
+                    x: e.clientX,
+                    y: e.clientY,
+                    dx: desplazamientoX,
+                    dy: desplazamientoY
+                };
+            } else if (puntosActivos.size === 2) {
+                const puntos = Array.from(puntosActivos.values());
+                distanciaInicial = Math.hypot(
+                    puntos[0].x - puntos[1].x,
+                    puntos[0].y - puntos[1].y
+                );
+                zoomInicialPellizco = nivelZoom;
+            }
+        });
+
+        visor.addEventListener("pointermove", function(e) {
+            if (!puntosActivos.has(e.pointerId)) return;
+
+            puntosActivos.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+            if (puntosActivos.size === 2) {
+                const puntos = Array.from(puntosActivos.values());
+                const distanciaActual = Math.hypot(
+                    puntos[0].x - puntos[1].x,
+                    puntos[0].y - puntos[1].y
+                );
+
+                if (distanciaInicial > 0) {
+                    nivelZoom = Math.min(
+                        zoomMaximo,
+                        Math.max(zoomMinimo,
+                            zoomInicialPellizco * distanciaActual / distanciaInicial)
+                    );
+                    if (nivelZoom === 1) {
+                        desplazamientoX = 0;
+                        desplazamientoY = 0;
+                    }
+                    aplicarTransformacion();
+                }
+            } else if (puntosActivos.size === 1 && nivelZoom > 1 && posicionInicial) {
+                desplazamientoX = posicionInicial.dx + e.clientX - posicionInicial.x;
+                desplazamientoY = posicionInicial.dy + e.clientY - posicionInicial.y;
+                aplicarTransformacion();
+            }
+        });
+
+        function finalizarPuntero(e) {
+            puntosActivos.delete(e.pointerId);
+            if (puntosActivos.size === 1) {
+                const punto = Array.from(puntosActivos.values())[0];
+                posicionInicial = {
+                    x: punto.x,
+                    y: punto.y,
+                    dx: desplazamientoX,
+                    dy: desplazamientoY
+                };
+            } else {
+                posicionInicial = null;
+                distanciaInicial = 0;
+            }
+        }
+
+        visor.addEventListener("pointerup", finalizarPuntero);
+        visor.addEventListener("pointercancel", finalizarPuntero);
+        visor.addEventListener("lostpointercapture", finalizarPuntero);
+
+
+        /* =====================================================
+           ABRIR MODAL
+        ===================================================== */
+
+        function abrirModal(codigo, botonPresionado) {
+
+            // Quita el resaltado anterior y marca la fila seleccionada.
+            document.querySelectorAll("tr.fila-seleccionada").forEach(function(fila) {
+                fila.classList.remove("fila-seleccionada");
+            });
+
+            if (botonPresionado) {
+                const filaSeleccionada = botonPresionado.closest("tr");
+                if (filaSeleccionada) {
+                    filaSeleccionada.classList.add("fila-seleccionada");
+                }
+            }
+
+            restablecerZoom();
+
+            const rutaImagen =
+                codigo + ".jpg";
+
+            document.getElementById(
+                "imagenModal"
+            ).src = rutaImagen;
+
+            document.getElementById(
+                "textoModal"
+            ).textContent =
+                "Documento: " + codigo;
+
+            document.getElementById(
+                "ventanaModal"
+            ).style.display = "flex";
+        }
+
+
+        /* =====================================================
+           CERRAR MODAL
+        ===================================================== */
+
+        function cerrarModal(e) {
+
+            if (
+                !e ||
+                e.target.id === "ventanaModal"
+            ) {
+
+                document.getElementById(
+                    "ventanaModal"
+                ).style.display = "none";
+
+                document.getElementById(
+                    "imagenModal"
+                ).src = "";
+
+                restablecerZoom();
+                puntosActivos.clear();
+            }
+        }
+
+
+        /* =====================================================
+           ESC PARA CERRAR MODAL
+        ===================================================== */
+
+        document.addEventListener(
+            "keydown",
+            function (e) {
+
+                if (e.key === "Escape") {
+
+                    cerrarModal();
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>
